@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="description" content="Không gian ghi chú riêng cho hai người." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Ghi chung</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Ghi chung, trang chủ">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>ghi chung</span>
+        </a>
+        <div class="topbar-right">
+          <span class="connection"><span class="connection-dot"></span><span id="connection-label">Chưa kết nối</span></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="notes-view" id="notes-view">
+          <aside class="notes-sidebar" aria-label="Danh sách ghi chú">
+            <div class="sidebar-heading">
+              <div><p class="eyebrow">CUỐN SỔ CỦA HAI BẠN</p><h1>Ghi chú <span id="note-count">0</span></h1></div>
+              <button class="new-note-button" id="new-note-button" type="button" aria-label="Tạo ghi chú mới" title="Ghi chú mới">+</button>
+            </div>
+            <label class="search-box" for="search-input">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+              <input id="search-input" type="search" placeholder="Tìm trong ghi chú" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <div class="notes-list" id="notes-list" aria-live="polite"></div>
+            <div class="sidebar-footer"><span class="avatar avatar-one">A</span><span class="avatar avatar-two">B</span><span>Cuốn sổ chung</span></div>
+          </aside>
+
+          <section class="editor-panel" aria-label="Trình soạn ghi chú">
+            <div class="editor-topline">
+              <div class="breadcrumb"><span>Ghi chú</span><span aria-hidden="true">/</span><span id="editor-breadcrumb">Chưa chọn</span></div>
+              <div class="editor-actions">
+                <span class="save-state" id="save-state" role="status">Đã đồng bộ</span>
+                <button class="icon-button delete-button" id="delete-note-button" type="button" title="Xóa ghi chú" aria-label="Xóa ghi chú" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="editor-content" id="editor-content">
+              <div class="empty-state" id="empty-state">
+                <span class="empty-mark" aria-hidden="true">✳</span>
+                <p class="eyebrow">MỌI ĐIỀU ĐỀU CÓ THỂ BẮT ĐẦU Ở ĐÂY</p>
+                <h2>Chưa có ghi chú nào.</h2>
+                <p>Tạo một ghi chú đầu tiên cho cả hai.</p>
+                <button class="text-button" id="empty-create-button" type="button">Viết ghi chú đầu tiên <span aria-hidden="true">↗</span></button>
+              </div>
+              <div class="note-editor" id="note-editor" hidden>
+                <p class="editor-date" id="editor-date"></p>
+                <input class="title-input" id="title-input" type="text" maxlength="120" aria-label="Tiêu đề ghi chú" placeholder="Ghi chú chưa có tiêu đề" />
+                <textarea class="body-input" id="body-input" aria-label="Nội dung ghi chú" placeholder="Viết điều bạn đang nghĩ..." spellcheck="true"></textarea>
+                <div class="conflict-message" id="conflict-message" hidden>
+                  <span>Ghi chú này vừa được cập nhật trên thiết bị kia.</span>
+                  <button type="button" id="load-latest-button">Tải bản mới</button>
+                  <button type="button" id="keep-mine-button">Giữ bản của tôi</button>
+                </div>
+              </div>
+            </div>
+            <footer class="editor-footer"><span>Được lưu tự động</span><span>Hai người, một cuốn sổ.</span></footer>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
