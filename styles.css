@@ -1463,3 +1463,30 @@ button { color: inherit; }
     transition-duration: .01ms !important;
   }
 }
+/* =================================
+   CUSTOM SNOOPY CURSOR
+================================= */
+
+/* Cursor mặc định */
+html,
+body {
+    cursor: url('/image/cursor.png') 4 2, auto;
+}
+
+/* Cursor khi hover vào phần tử tương tác */
+button,
+a,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+select,
+.clickable {
+    cursor: url('/image/pointer.png') 4 2, pointer;
+}
+
+/* Cursor khi nhập văn bản */
+input,
+textarea,
+[contenteditable="true"] {
+    cursor: text;
+}
