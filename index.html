@@ -16,16 +16,22 @@
   </head>
   <body>
     <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="/" aria-label="Ghi chung, trang chủ">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span>ghi chung</span>
-        </a>
-        <div class="topbar-right">
-          <img class="holiday-reindeer" src="/image/Firefly_RemoveBackground.png" alt="" aria-hidden="true" />
-          <span class="connection"><span class="connection-dot"></span><span id="connection-label">Chưa kết nối</span></span>
-        </div>
-      </header>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Ghi chung, trang chủ">
+    <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span>ghi chung</span>
+  </a>
+
+  <div class="topbar-right">
+    <img class="holiday-reindeer" src="/image/Firefly_RemoveBackground.png" alt="" aria-hidden="true" />
+    <span class="connection">
+      <span class="connection-dot"></span>
+      <span id="connection-label">Chưa kết nối</span>
+    </span>
+  </div>
+</header>
+
 
       <main>
         <section class="notes-view" id="notes-view">
@@ -115,7 +121,7 @@
                     <input class="title-input" id="title-input" type="text" maxlength="120" aria-label="Tiêu đề ghi chú" placeholder="Ghi chú chưa có tiêu đề" />
                     <div class="body-input" id="body-input" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung ghi chú" data-placeholder="Viết điều bạn đang nghĩ..." spellcheck="true"></div>
                   </div>
-                  <img class="note-art" src="/reindeer.svg" alt="" aria-hidden="true" />
+                  <img class="note-art" src="image/smalllogo.png" alt="" aria-hidden="true" />
                   <div class="image-gallery" id="image-gallery"></div>
                   <canvas class="ink-canvas" id="ink-canvas" aria-label="Vùng viết tay"></canvas>
                 </div>
