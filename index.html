@@ -11,6 +11,7 @@
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/music/player.css" />
     <title>Ghi chung</title>
   </head>
   <body>
@@ -138,7 +139,49 @@
       <p class="history-status" id="history-status" role="status"></p>
       <div class="history-list" id="history-list"></div>
     </dialog>
+    <section class="music-player" aria-label="Nhạc nền mùa Noel" hidden>
+      <div class="music-card" id="music-card" hidden>
+        <header class="music-heading">
+          <img class="music-holly" src="/holly.svg" alt="" width="32" height="25" />
+          <div class="music-heading-copy">
+            <p class="music-kicker">GÓC NHẠC NOEL</p>
+            <h2 class="music-track" data-music-track></h2>
+            <p class="music-status" data-music-status role="status"></p>
+          </div>
+          <button class="music-button music-close" data-music-action="close" type="button" aria-label="Thu gọn trình phát" title="Thu gọn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+        </header>
+        <div class="music-controls" role="group" aria-label="Điều khiển nhạc">
+          <button class="music-button" data-music-action="shuffle" type="button" aria-label="Phát ngẫu nhiên" aria-pressed="false" title="Phát ngẫu nhiên">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 7 12 11 12h4m-3-3 3 3-3 3M3 18h3c4 0 7-12 11-12h4m-3-3 3 3-3 3" /></svg>
+          </button>
+          <button class="music-button" data-music-action="previous" type="button" aria-label="Bài trước" title="Bài trước">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12m12-12-9 6 9 6Z" /></svg>
+          </button>
+          <button class="music-button music-play" data-music-action="play" type="button" aria-label="Phát nhạc" title="Phát nhạc">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z" data-music-play-icon /><path d="M9 5v14m6-14v14" data-music-pause-icon hidden /></svg>
+          </button>
+          <button class="music-button" data-music-action="next" type="button" aria-label="Bài tiếp theo" title="Bài tiếp theo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12M6 6l9 6-9 6Z" /></svg>
+          </button>
+          <button class="music-button" data-music-action="repeat" type="button" aria-label="Lặp lại bài hiện tại" aria-pressed="false" title="Lặp lại bài hiện tại">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3m3 4v2a3 3 0 0 1-3 3H4m3-3-3 3 3 3" /></svg>
+          </button>
+        </div>
+        <label class="music-volume">
+          <span>Âm lượng</span>
+          <input data-music-volume type="range" min="0" max="100" step="1" value="45" />
+          <output data-music-level aria-hidden="true">45%</output>
+        </label>
+      </div>
+      <button class="music-button music-launcher" data-music-action="open" type="button" aria-label="Mở trình phát nhạc Noel" aria-expanded="false" aria-controls="music-card" title="Nhạc Noel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 10l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" /></svg>
+      </button>
+      <audio data-music-audio preload="none" hidden></audio>
+    </section>
     <script src="/config.js"></script>
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/music/player.js"></script>
   </body>
 </html>

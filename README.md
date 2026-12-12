@@ -18,6 +18,12 @@ Có thể ghim nhiều ghi chú lên đầu danh sách, định dạng nội dun
 
 Có thể dùng bút highlight nét tự do trên giấy và mở lịch sử chỉnh sửa riêng cho từng ghi chú. Nội dung vẫn tự đồng bộ khi đang nhập; lịch sử chỉ ghi tóm tắt thay đổi khi đóng trang và giữ 30 phiên gần nhất cho mỗi ghi chú. Trình duyệt có thể không gửi log nếu bị dừng hoặc gặp sự cố đột ngột. Chạy lại `supabase/schema.sql` để cài đặt quyền và hàm lưu lịch sử.
 
+## Nhạc nền Noel
+
+Trình phát dùng các bản nhạc không lời tự tạo, được lưu cùng website và không có quảng cáo hay dịch vụ phát trực tuyến. Trang không phát nhạc khi vừa mở. Nếu phiên trước đang bật nhạc, nhạc chỉ tiếp tục sau khi bạn chủ động mở trình phát; tùy chọn bật/tắt và âm lượng chỉ lưu trên trình duyệt hiện tại. Khi bật lặp bài, bài hiện tại được ưu tiên phát lại thay vì chọn bài ngẫu nhiên khi kết thúc.
+
+Để thêm bài, đặt tệp `.mp3` (ưu tiên để tương thích rộng) hoặc `.ogg` có quyền phân phối vào thư mục `music/`, rồi thêm `{ title: 'Tên bài hát', src: '/music/ten-bai-hat.mp3' }` vào `music/playlist.js`. Ghi thêm tên tác giả, nguồn và giấy phép khi dùng nhạc bên ngoài. Không dùng URL trang nghe nhạc hoặc URL chèn quảng cáo thay cho tệp âm thanh.
+
 ## Chạy thử trên máy tính
 
 Cần Node.js 18 trở lên. Không cần cài package:
