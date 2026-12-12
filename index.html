@@ -153,7 +153,7 @@
           </button>
         </header>
         <div class="music-controls" role="group" aria-label="Điều khiển nhạc">
-          <button class="music-button" data-music-action="shuffle" type="button" aria-label="Phát ngẫu nhiên" aria-pressed="false" title="Phát ngẫu nhiên">
+          <button class="music-button" data-music-action="shuffle" type="button" aria-label="Phát ngẫu nhiên" aria-pressed="true" title="Phát ngẫu nhiên">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 7 12 11 12h4m-3-3 3 3-3 3M3 18h3c4 0 7-12 11-12h4m-3-3 3 3-3 3" /></svg>
           </button>
           <button class="music-button" data-music-action="previous" type="button" aria-label="Bài trước" title="Bài trước">
@@ -171,14 +171,14 @@
         </div>
         <label class="music-volume">
           <span>Âm lượng</span>
-          <input data-music-volume type="range" min="0" max="100" step="1" value="45" />
-          <output data-music-level aria-hidden="true">45%</output>
+          <input data-music-volume type="range" min="0" max="100" step="1" value="80" />
+          <output data-music-level aria-hidden="true">80%</output>
         </label>
       </div>
       <button class="music-button music-launcher" data-music-action="open" type="button" aria-label="Mở trình phát nhạc Noel" aria-expanded="false" aria-controls="music-card" title="Nhạc Noel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 10l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" /></svg>
       </button>
-      <audio data-music-audio preload="none" hidden></audio>
+      <audio data-music-audio preload="metadata" hidden></audio>
     </section>
     <script src="/config.js"></script>
     <script type="module" src="/app.js"></script>

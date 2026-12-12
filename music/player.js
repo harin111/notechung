@@ -1,6 +1,6 @@
 import { playlist } from './playlist.js';
 
-const storageKey = 'ghi-chung.music.v1';
+const storageKey = 'ghi-chung.music.v2';
 
 function readPreferences() {
   try {
@@ -28,15 +28,15 @@ function setupPlayer(player, tracks) {
     skipping: 'Bỏ qua bài lỗi · Đang tải…', playing: 'Đang phát',
     blocked: 'Nhấn Phát để thử lại', unavailable: 'Không phát được nhạc · Nhấn Phát để thử lại',
   };
-  let volume = Number.isFinite(saved.volume) ? Math.round(Math.max(0, Math.min(100, saved.volume))) : 45;
-  let resumeOnOpen = saved.enabled === true;
+  let volume = Number.isFinite(saved.volume) ? Math.round(Math.max(0, Math.min(100, saved.volume))) : 80;
   let wantsPlayback = false;
-  let shuffle = false;
+  let shuffle = true;
   let repeat = false;
   let index = 0;
   let lastPlayedIndex;
   let requestId = 0;
-  let state = resumeOnOpen ? 'paused' : 'idle';
+  let state = 'idle';
+  let randomPositionForAttempt = false;
   let context;
   let gain;
 
@@ -45,7 +45,7 @@ function setupPlayer(player, tracks) {
 
   function savePreferences() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ enabled: wantsPlayback || resumeOnOpen, volume }));
+      localStorage.setItem(storageKey, JSON.stringify({ enabled: wantsPlayback, volume }));
     } catch {
       return;
     }
@@ -117,7 +117,7 @@ function setupPlayer(player, tracks) {
     index = position;
   }
 
-  function skipFailed() {
+  function skipFailed(randomPosition = false) {
     failed.add(index);
     const excluded = shuffle ? new Set([...failed, lastPlayedIndex]) : failed;
     const position = nextIndex(1, excluded);
@@ -126,17 +126,44 @@ function setupPlayer(player, tracks) {
       return;
     }
     index = position;
-    void playTrack('skipping');
+    void playTrack('skipping', randomPosition);
   }
 
-  async function playTrack(nextState = 'loading') {
+  async function waitForMetadata() {
+    if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) return;
+    await new Promise((resolve) => {
+      const finish = () => {
+        audio.removeEventListener('loadedmetadata', finish);
+        audio.removeEventListener('error', finish);
+        resolve();
+      };
+      audio.addEventListener('loadedmetadata', finish, { once: true });
+      audio.addEventListener('error', finish, { once: true });
+    });
+  }
+
+  function startAtRandomPosition() {
+    const duration = audio.duration;
+    if (!Number.isFinite(duration) || duration <= 1) return;
+    audio.currentTime = duration * (0.05 + Math.random() * 0.8);
+  }
+
+  async function playTrack(nextState = 'loading', randomPosition = false) {
     const attempt = ++requestId;
+    randomPositionForAttempt = randomPosition;
     const source = tracks[index].src;
     render(nextState);
-    if (audio.getAttribute('src') !== source || audio.error) audio.src = source;
+    if (audio.getAttribute('src') !== source || audio.error) {
+      audio.src = source;
+      audio.load();
+    }
     else if (audio.ended) audio.currentTime = 0;
 
     try {
+      if (randomPosition) {
+        await waitForMetadata();
+        startAtRandomPosition();
+      }
       await audio.play();
       if (attempt === requestId) {
         lastPlayedIndex = index;
@@ -145,17 +172,21 @@ function setupPlayer(player, tracks) {
     } catch (error) {
       if (attempt !== requestId) return;
       if (error.name === 'NotAllowedError' || error.name === 'AbortError') stop('blocked', false);
-      else skipFailed();
+      else skipFailed(randomPosition);
     }
   }
 
-  function start() {
-    resumeOnOpen = false;
+  function start(randomPosition = false) {
     wantsPlayback = true;
     failed.clear();
     savePreferences();
     unlockVolume();
-    void playTrack();
+    void playTrack('loading', randomPosition);
+  }
+
+  function startRandom() {
+    index = Math.floor(Math.random() * tracks.length);
+    start(true);
   }
 
   function move(direction) {
@@ -179,7 +210,6 @@ function setupPlayer(player, tracks) {
 
   buttons.open.addEventListener('click', () => {
     toggleCard(true);
-    if (resumeOnOpen) start();
   });
   buttons.close.addEventListener('click', () => toggleCard(false, true));
   player.addEventListener('keydown', (event) => {
@@ -188,6 +218,12 @@ function setupPlayer(player, tracks) {
   document.addEventListener('pointerdown', (event) => {
     if (!card.hidden && !player.contains(event.target)) toggleCard(false);
   });
+  function startOnInteraction() {
+    if (state !== 'blocked') return;
+    document.removeEventListener('pointerdown', startOnInteraction);
+    startRandom();
+  }
+  document.addEventListener('pointerdown', startOnInteraction);
   buttons.play.addEventListener('click', () => wantsPlayback ? stop('paused') : start());
   buttons.next.addEventListener('click', () => move(1));
   buttons.previous.addEventListener('click', () => move(-1));
@@ -214,7 +250,7 @@ function setupPlayer(player, tracks) {
     void playTrack();
   });
   audio.addEventListener('error', () => {
-    if (wantsPlayback && audio.error) skipFailed();
+    if (wantsPlayback && audio.error) skipFailed(randomPositionForAttempt);
   });
   audio.addEventListener('pause', () => {
     if (state === 'playing' && audio.paused && !audio.ended && !audio.error) stop('paused');
@@ -222,7 +258,9 @@ function setupPlayer(player, tracks) {
 
   applyVolume();
   render(state);
+  buttons.shuffle.setAttribute('aria-pressed', 'true');
   player.hidden = false;
+  startRandom();
 }
 
 const player = document.querySelector('.music-player');
