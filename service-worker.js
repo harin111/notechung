@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ghi-chung-v4';
-const APP_SHELL = ['/', '/index.html', '/styles.css', '/config.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/reindeer.svg', '/holly.svg'];
+const CACHE_NAME = 'ghi-chung-v5';
+const APP_SHELL = ['/', '/index.html', '/styles.css', '/config.js', '/app.js', '/manifest.webmanifest', '/icon.svg', '/reindeer.svg', '/holly.svg', '/music/player.css', '/music/player.js', '/music/playlist.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
@@ -14,6 +14,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url);
   if (event.request.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
+  if (event.request.destination === 'audio' || (requestUrl.pathname.startsWith('/music/') && /\.(mp3|ogg)$/i.test(requestUrl.pathname))) return;
   event.respondWith(fetch(event.request).then((response) => {
     if (response.ok) {
       const copy = response.clone();
