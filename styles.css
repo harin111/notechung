@@ -143,9 +143,14 @@ button { color: inherit; }
 .color-tool input { width: 17px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .pen-mode-button { white-space: nowrap; }
 .image-attachments { margin: 0 0 12px; }
-.image-attachment-actions { display: flex; min-height: 28px; gap: 12px; align-items: center; }
+.image-attachment-actions { display: flex; min-height: 28px; gap: 12px; flex-wrap: wrap; align-items: center; }
 .image-attachment-actions .text-button { flex: none; font-size: 11px; }
 .image-attachment-actions .text-button:disabled { opacity: .45; cursor: wait; }
+.image-lock-button { min-height: 28px; padding: 0 9px; display: inline-flex; flex: none; gap: 5px; align-items: center; border: 1px solid #d7e2d5; border-radius: 5px; background: #fffefa; color: var(--green-dark); font-size: 10px; font-weight: 600; cursor: pointer; }
+.image-lock-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.image-lock-button:hover, .image-lock-button[aria-pressed="true"] { border-color: #d3b55a; background: #fff5d5; color: #80631f; }
+.image-lock-button[aria-pressed="true"] svg { fill: currentColor; }
+.image-lock-button:disabled { opacity: .45; cursor: not-allowed; }
 .image-hint, .image-status, .image-error { color: #898d83; font-size: 10px; }
 .image-error { margin: 8px 0 0; color: #b4503e; line-height: 1.5; }
 .note-paper { position: relative; min-height: 760px; padding: 29px 32px 24px; border: 1px solid #e4d6c2; border-radius: 3px 7px 4px 5px; background-color: #fffefa; background-image: radial-gradient(circle at 14% 12%, #f5edda55 0 1px, transparent 1.5px), radial-gradient(circle at 75% 53%, #e8eadc55 0 1px, transparent 1.5px); background-size: 21px 23px, 29px 31px; box-shadow: 0 14px 32px #563d2718, 0 0 0 5px #f7f2e7, 0 0 0 6px #e7dcc9; }
@@ -161,6 +166,8 @@ button { color: inherit; }
 .image-gallery { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .image-attachment { position: absolute; width: 27%; max-width: 80%; min-width: 90px; margin: 0; border: 1px solid #e4d8c8; border-radius: 5px; background: #fffefa; box-shadow: 0 5px 16px #563d2724; cursor: grab; pointer-events: auto; touch-action: none; user-select: none; }
 .image-attachment.is-dragging { z-index: 3; cursor: grabbing; box-shadow: 0 10px 24px #33321b38; }
+.image-attachment.is-locked { cursor: default; touch-action: auto; }
+.image-attachment.is-locked .image-handle { display: none; }
 .image-attachment img { width: 100%; height: auto; display: block; border-radius: 3px; pointer-events: none; }
 .remove-image-button { position: absolute; top: 6px; right: 6px; width: 27px; height: 27px; border: 0; border-radius: 50%; background: #202820cc; color: white; font-size: 20px; line-height: 1; cursor: pointer; }
 .remove-image-button:hover { background: var(--cranberry); }

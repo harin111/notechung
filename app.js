@@ -22,7 +22,7 @@ const elements = Object.fromEntries([
   'notes-list', 'editor-breadcrumb', 'save-state', 'delete-note-button', 'empty-state', 'note-editor',
   'editor-date', 'title-input', 'body-input', 'conflict-message', 'load-latest-button', 'keep-mine-button',
   'pin-note-button', 'history-dialog', 'history-note-title', 'history-status', 'history-list',
-  'close-history-button', 'note-paper', 'image-input', 'add-image-button', 'image-gallery', 'image-error', 'image-status',
+  'close-history-button', 'note-paper', 'image-input', 'add-image-button', 'pin-images-button', 'image-gallery', 'image-error', 'image-status',
   'font-family-input', 'font-size-input', 'text-color-input', 'pen-mode-button', 'pen-color-input',
   'highlight-mode-button', 'undo-stroke-button', 'redo-stroke-button', 'ink-canvas'
 ].map((id) => [id, document.getElementById(id)]));
@@ -169,6 +169,11 @@ function renderEditor(note) {
   elements['image-status'].textContent = '';
   elements['image-input'].disabled = !hasNote;
   elements['add-image-button'].disabled = !hasNote;
+  elements['pin-images-button'].disabled = !hasNote;
+  elements['pin-images-button'].setAttribute('aria-pressed', String(Boolean(note?.images_locked)));
+  elements['pin-images-button'].title = note?.images_locked ? 'Mở ghim ảnh để chỉnh sửa' : 'Ghim ảnh để cố định vị trí';
+  elements['pin-images-button'].setAttribute('aria-label', elements['pin-images-button'].title);
+  elements['pin-images-button'].querySelector('span').textContent = note?.images_locked ? 'Mở ghim ảnh' : 'Ghim ảnh';
   drawingTool = null;
   elements['pen-mode-button'].setAttribute('aria-pressed', 'false');
   elements['highlight-mode-button'].setAttribute('aria-pressed', 'false');
@@ -197,7 +202,7 @@ function renderImages(note) {
     const width = Math.min(80, Math.max(10, Number(image.width_percent) || 27));
     const rotation = Number(image.rotation_degrees) || 0;
     return `
-      <figure class="image-attachment" data-image-id="${escapeHtml(image.id)}" style="left:${positionX}%;top:${positionY}%;width:${width}%;transform:rotate(${rotation}deg)">
+      <figure class="image-attachment${note?.images_locked ? ' is-locked' : ''}" data-image-id="${escapeHtml(image.id)}" style="left:${positionX}%;top:${positionY}%;width:${width}%;transform:rotate(${rotation}deg)">
         <img src="${escapeHtml(data.publicUrl)}" alt="Ảnh đính kèm" draggable="false" loading="lazy" />
         <button class="remove-image-button" type="button" data-remove-image-id="${escapeHtml(image.id)}" aria-label="Gỡ ảnh" title="Gỡ ảnh">×</button>
         <button class="image-handle rotate-handle" type="button" data-image-action="rotate" aria-label="Xoay ảnh" title="Kéo để xoay">↻</button>
@@ -554,6 +559,8 @@ function summarizeNoteEdit(before, after, actions = {}) {
     imagesMoved: (count) => `di chuyển ${count} ảnh`,
     imagesResized: (count) => `đổi kích thước ${count} ảnh`,
     imagesRotated: (count) => `xoay ${count} ảnh`,
+    imagesLocked: (count) => count === 1 ? 'ghim ảnh cố định' : `ghim ảnh cố định ${count} lần`,
+    imagesUnlocked: (count) => count === 1 ? 'mở ghim ảnh' : `mở ghim ảnh ${count} lần`,
     strokesAdded: (count) => `thêm ${count} nét viết tay`,
     highlightsAdded: (count) => `thêm ${count} nét highlight`,
     strokesUndone: (count) => `hoàn tác ${count} nét`,
@@ -653,6 +660,7 @@ async function togglePin(noteId = activeNote?.id, sourceButton = elements['pin-n
     await saveNote();
     if (isDirty) return;
   }
+
   sourceButton.disabled = true;
   const { data, error } = await client
     .from('notes')
@@ -674,6 +682,38 @@ async function togglePin(noteId = activeNote?.id, sourceButton = elements['pin-n
     elements['pin-note-button'].setAttribute('aria-label', elements['pin-note-button'].title);
   }
   recordNoteEditAction(noteId, data.is_pinned ? 'notesPinned' : 'notesUnpinned');
+  renderNotes();
+}
+
+async function toggleImageLock() {
+  if (!activeNote || !client) return;
+  if (isDirty) {
+    await saveNote();
+    if (isDirty) return;
+  }
+  const note = activeNote;
+  const button = elements['pin-images-button'];
+  button.disabled = true;
+  const { data, error } = await client
+    .from('notes')
+    .update({ images_locked: !note.images_locked })
+    .eq('id', note.id)
+    .select()
+    .single();
+  button.disabled = false;
+  if (error) {
+    setSaveState('Chưa ghim ảnh được');
+    showImageError(`Không đổi được trạng thái ghim ảnh: ${error.message}`);
+    return;
+  }
+  notes = [data, ...notes.filter((item) => item.id !== note.id)];
+  activeNote = data;
+  button.setAttribute('aria-pressed', String(Boolean(data.images_locked)));
+  button.title = data.images_locked ? 'Mở ghim ảnh để chỉnh sửa' : 'Ghim ảnh để cố định vị trí';
+  button.setAttribute('aria-label', button.title);
+  button.querySelector('span').textContent = data.images_locked ? 'Mở ghim ảnh' : 'Ghim ảnh';
+  renderImages(data);
+  recordNoteEditAction(note.id, data.images_locked ? 'imagesLocked' : 'imagesUnlocked');
   renderNotes();
 }
 
@@ -905,6 +945,11 @@ function subscribeToNotes() {
         elements['pin-note-button'].setAttribute('aria-pressed', String(Boolean(updatedNote.is_pinned)));
         elements['pin-note-button'].title = updatedNote.is_pinned ? 'Bỏ ghim note' : 'Ghim note lên đầu';
         elements['pin-note-button'].setAttribute('aria-label', elements['pin-note-button'].title);
+        elements['pin-images-button'].setAttribute('aria-pressed', String(Boolean(updatedNote.images_locked)));
+        elements['pin-images-button'].title = updatedNote.images_locked ? 'Mở ghim ảnh để chỉnh sửa' : 'Ghim ảnh để cố định vị trí';
+        elements['pin-images-button'].setAttribute('aria-label', elements['pin-images-button'].title);
+        elements['pin-images-button'].querySelector('span').textContent = updatedNote.images_locked ? 'Mở ghim ảnh' : 'Ghim ảnh';
+        renderImages(updatedNote);
         renderNotes();
       }
       return;
@@ -954,6 +999,7 @@ elements['new-note-button'].addEventListener('click', createNote);
 elements['empty-create-button'].addEventListener('click', createNote);
 elements['delete-note-button'].addEventListener('click', removeNote);
 elements['pin-note-button'].addEventListener('click', togglePin);
+elements['pin-images-button'].addEventListener('click', toggleImageLock);
 elements['title-input'].addEventListener('input', queueSave);
 elements['body-input'].addEventListener('input', queueSave);
 elements['body-input'].addEventListener('keyup', rememberEditorRange);
@@ -989,7 +1035,7 @@ elements['image-gallery'].addEventListener('click', (event) => {
 });
 elements['image-gallery'].addEventListener('pointerdown', (event) => {
   const figure = event.target.closest('.image-attachment');
-  if (!figure || event.target.closest('[data-remove-image-id]')
+  if (!figure || activeNote?.images_locked || event.target.closest('[data-remove-image-id]')
     || (event.pointerType === 'mouse' && event.button !== 0)) return;
   const handle = event.target.closest('[data-image-action]');
   const image = noteImages.find((item) => item.id === figure.dataset.imageId);

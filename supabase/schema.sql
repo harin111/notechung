@@ -4,13 +4,15 @@ create table if not exists public.notes (
   body text not null default '',
   body_html text,
   is_pinned boolean not null default false,
+  images_locked boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
 alter table public.notes
   add column if not exists body_html text,
-  add column if not exists is_pinned boolean not null default false;
+  add column if not exists is_pinned boolean not null default false,
+  add column if not exists images_locked boolean not null default false;
 
 create table if not exists public.note_images (
   id uuid primary key default gen_random_uuid(),

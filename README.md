@@ -14,7 +14,7 @@ PWA ghi chú tiếng Việt dùng chung trên Android và iPhone, với giao di�
 
 Mỗi ghi chú có thể đính kèm nhiều ảnh JPEG, PNG, WebP, GIF, AVIF hoặc HEIC, tối đa 8 MB mỗi ảnh. Kéo ảnh trên tờ giấy để sắp xếp; vị trí được đồng bộ giữa các thiết bị. Ảnh nằm trong bucket công khai và có cùng mức riêng tư với ghi chú.
 
-Có thể ghim nhiều ghi chú lên đầu danh sách, định dạng nội dung bằng font/màu chữ, viết tay trên giấy với undo/redo, và kéo tay nắm trên ảnh để đổi kích thước hoặc xoay. Chạy lại `supabase/schema.sql` sau khi cập nhật ứng dụng để thêm các trường và bảng mới.
+Có thể ghim nhiều ghi chú lên đầu danh sách, định dạng nội dung bằng font/màu chữ, viết tay trên giấy với undo/redo, và kéo tay nắm trên ảnh để đổi kích thước hoặc xoay. Nút **Ghim ảnh** khóa vị trí, kích thước và góc xoay của toàn bộ ảnh trong note; nhấn lại để mở khóa và chỉnh sửa. Chạy lại `supabase/schema.sql` sau khi cập nhật ứng dụng để thêm các trường và bảng mới.
 
 Có thể dùng bút highlight nét tự do trên giấy và mở lịch sử chỉnh sửa riêng cho từng ghi chú. Nội dung vẫn tự đồng bộ khi đang nhập; lịch sử chỉ ghi tóm tắt thay đổi khi đóng trang và giữ 30 phiên gần nhất cho mỗi ghi chú. Trình duyệt có thể không gửi log nếu bị dừng hoặc gặp sự cố đột ngột. Chạy lại `supabase/schema.sql` để cài đặt quyền và hàm lưu lịch sử.
 

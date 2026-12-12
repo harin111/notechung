@@ -99,6 +99,10 @@
                   <div class="image-attachment-actions">
                     <button class="text-button" id="add-image-button" type="button">+ Thêm ảnh</button>
                     <input id="image-input" type="file" accept="image/*" multiple hidden />
+                    <button class="image-lock-button" id="pin-images-button" type="button" aria-pressed="false" title="Ghim ảnh để cố định vị trí" disabled>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 0-1 6 3 3v2H6v-2l3-3-1-6ZM12 15v6" /></svg>
+                      <span>Ghim ảnh</span>
+                    </button>
                     <span class="image-hint">Kéo ảnh để đặt vị trí trên tờ giấy</span>
                     <span class="image-status" id="image-status" role="status"></span>
                   </div>
